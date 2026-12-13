@@ -94,6 +94,16 @@ public class ReparaTecRepository {
         }
         return false;
     }
+    public String siguienteNumeroOrden() {
+        int mayor = 0;
+        for (Equipo equipo : equipos) {
+            int numero = Integer.parseInt(equipo.getNumeroOrden().substring(3));
+            if (numero > mayor) {
+                mayor = numero;
+            }
+        }
+        return String.format("OT-%05d", mayor + 1);
+    }
 
     public boolean existeDueno(String rut) {
         return duenosPorRut.containsKey(rut.trim().toUpperCase());
