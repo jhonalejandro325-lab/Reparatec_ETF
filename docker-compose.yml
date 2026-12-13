@@ -1,0 +1,42 @@
+# =====================================================================
+#  ReparaTec — MySQL en Docker (solo la base de datos)
+#
+#  Levantar:      docker compose up -d
+#  Ver estado:    docker compose ps          (debe decir "healthy")
+#  Detener:       docker compose down        (los datos se conservan)
+#  Borrar todo y volver a correr los scripts:  docker compose down -v
+#
+#  La app JavaFX NO va en Docker: corre en IntelliJ y se conecta a
+#  jdbc:mysql://localhost:3309/reparatec
+# =====================================================================
+
+services:
+  mysql:
+    image: mysql:8.4                                  # versión LTS
+    container_name: reparatec-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: RootReparatec2026           # solo para administrar; la app NO usa root
+      MYSQL_DATABASE: reparatec                       # la base se crea sola al primer arranque
+      MYSQL_USER: reparatec_app                       # usuario de la app
+      MYSQL_PASSWORD: Reparatec2026                   # debe ser la misma CLAVE de ConexionBD.java
+      TZ: America/Santiago
+    command:
+      - --character-set-server=utf8mb4                # tildes y ñ sin problemas
+      - --collation-server=utf8mb4_unicode_ci
+    ports:
+      # 3309 en el computador -> 3306 dentro del contenedor (no choca con otro MySQL en 3306, 3307 o 3310).
+      # 127.0.0.1: la base solo se alcanza desde este computador, no desde la red del laboratorio.
+      - "127.0.0.1:3309:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql                     # aquí viven los datos (sobreviven a reinicios)
+      - ./sql:/docker-entrypoint-initdb.d:ro          # 01 y 02 se ejecutan SOLO la primera vez
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
+
+volumes:
+  mysql_data:
