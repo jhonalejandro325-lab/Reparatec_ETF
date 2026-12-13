@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="10.0" prefWidth="760.0"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.reparatec.controller.EquipoFormController">
+   <padding>
+      <Insets bottom="16.0" left="20.0" right="20.0" top="16.0" />
+   </padding>
+   <children>
+      <Label fx:id="lblTitulo" styleClass="titulo-formulario" text="Registrar equipo" />
+
+      <HBox spacing="16.0">
+         <children>
+            <!-- IZQUIERDA: datos comunes y dueño -->
+            <VBox spacing="10.0" prefWidth="360.0">
+               <children>
+                  <VBox spacing="8.0" styleClass="panel-tipo">
+                     <padding>
+                        <Insets bottom="10.0" left="12.0" right="12.0" top="10.0" />
+                     </padding>
+                     <children>
+                        <Label styleClass="subtitulo" text="Datos del equipo" />
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label prefWidth="120.0" text="N° de orden:" />
+                              <TextField fx:id="txtOrden" prefWidth="200.0" promptText="OT-00001" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label prefWidth="120.0" text="Tipo:" />
+                              <ComboBox fx:id="cbTipo" onAction="#onCambiarTipo" prefWidth="200.0" promptText="Seleccione..." />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label prefWidth="120.0" text="Marca:" />
+                              <TextField fx:id="txtMarca" prefWidth="200.0" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label prefWidth="120.0" text="Modelo:" />
+                              <TextField fx:id="txtModelo" prefWidth="200.0" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label prefWidth="120.0" text="Año fabricación:" />
+                              <TextField fx:id="txtAnio" prefWidth="200.0" promptText="2000 a 2026" />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label prefWidth="120.0" text="Estado:" />
+                              <ComboBox fx:id="cbEstado" prefWidth="200.0" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+
+                  <VBox spacing="8.0" styleClass="panel-tipo">
+                     <padding>
+                        <Insets bottom="10.0" left="12.0" right="12.0" top="10.0" />
+                     </padding>
+                     <children>
+                        <Label styleClass="subtitulo" text="Dueño" />
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label prefWidth="120.0" text="Registrado:" />
+                              <ComboBox fx:id="cbDueno" prefWidth="200.0" promptText="Seleccione..." />
+                           </children>
+                        </HBox>
+                        <CheckBox fx:id="chkDuenoNuevo" mnemonicParsing="false" onAction="#onCambiarDueno" text="Registrar un dueño nuevo" />
+                        <VBox fx:id="panelDuenoNuevo" spacing="8.0">
+                           <children>
+                              <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                 <children>
+                                    <Label prefWidth="120.0" text="RUT:" />
+                                    <TextField fx:id="txtRut" prefWidth="200.0" promptText="12345678-9" />
+                                 </children>
+                              </HBox>
+                              <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                 <children>
+                                    <Label prefWidth="120.0" text="Nombre completo:" />
+                                    <TextField fx:id="txtNombre" prefWidth="200.0" />
+                                 </children>
+                              </HBox>
+                              <HBox alignment="CENTER_LEFT" spacing="10.0">
+                                 <children>
+                                    <Label prefWidth="120.0" text="Teléfono:" />
+                                    <TextField fx:id="txtTelefono" prefWidth="200.0" promptText="912345678" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+
+            <!-- DERECHA: datos propios de cada tipo (solo se habilita el del tipo elegido) -->
+            <VBox spacing="10.0" prefWidth="340.0">
+               <children>
+                  <VBox fx:id="panelCelular" spacing="8.0" styleClass="panel-tipo">
+                     <padding>
+                        <Insets bottom="10.0" left="12.0" right="12.0" top="10.0" />
+                     </padding>
+                     <children>
+                        <Label styleClass="subtitulo" text="Datos del celular" />
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label prefWidth="130.0" text="Almacenamiento (GB):" />
+                              <ComboBox fx:id="cbAlmacenamiento" prefWidth="150.0" promptText="Seleccione..." />
+                           </children>
+                        </HBox>
+                        <CheckBox fx:id="chkPantallaTrizada" mnemonicParsing="false" text="Pantalla trizada" />
+                        <CheckBox fx:id="chkRespaldoCelular" mnemonicParsing="false" text="Solicita respaldo de datos" />
+                     </children>
+                  </VBox>
+
+                  <VBox fx:id="panelNotebook" spacing="8.0" styleClass="panel-tipo">
+                     <padding>
+                        <Insets bottom="10.0" left="12.0" right="12.0" top="10.0" />
+                     </padding>
+                     <children>
+                        <Label styleClass="subtitulo" text="Datos del notebook" />
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label prefWidth="130.0" text="Memoria RAM (GB):" />
+                              <ComboBox fx:id="cbRam" prefWidth="150.0" promptText="Seleccione..." />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label prefWidth="130.0" text="Sistema operativo:" />
+                              <ComboBox fx:id="cbSistema" prefWidth="150.0" promptText="Seleccione..." />
+                           </children>
+                        </HBox>
+                        <CheckBox fx:id="chkRespaldoNotebook" mnemonicParsing="false" text="Solicita respaldo de datos" />
+                     </children>
+                  </VBox>
+
+                  <VBox fx:id="panelConsola" spacing="8.0" styleClass="panel-tipo">
+                     <padding>
+                        <Insets bottom="10.0" left="12.0" right="12.0" top="10.0" />
+                     </padding>
+                     <children>
+                        <Label styleClass="subtitulo" text="Datos de la consola" />
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label prefWidth="130.0" text="Plataforma:" />
+                              <ComboBox fx:id="cbPlataforma" prefWidth="150.0" promptText="Seleccione..." />
+                           </children>
+                        </HBox>
+                        <HBox alignment="CENTER_LEFT" spacing="10.0">
+                           <children>
+                              <Label prefWidth="130.0" text="N° de controles:" />
+                              <TextField fx:id="txtControles" prefWidth="150.0" promptText="0 a 4" />
+                           </children>
+                        </HBox>
+                     </children>
+                  </VBox>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+
+      <!-- Mensaje de error de validación -->
+      <Label fx:id="lblError" styleClass="mensaje-error" wrapText="true" maxWidth="720.0" />
+
+      <HBox alignment="CENTER_RIGHT" spacing="10.0">
+         <children>
+            <Button mnemonicParsing="false" onAction="#onCancelar" prefWidth="110.0" styleClass="boton-secundario" text="Cancelar" />
+            <Button defaultButton="true" mnemonicParsing="false" onAction="#onGuardar" prefWidth="110.0" text="Guardar" />
+         </children>
+      </HBox>
+   </children>
+</VBox>

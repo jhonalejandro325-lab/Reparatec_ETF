@@ -1,0 +1,147 @@
+/* =========================================================
+   Estilos de ReparaTec (variante I1: tema acorde al negocio)
+   Servicio técnico: azul marino de "placa electrónica",
+   celeste de pantalla encendida y verde de "equipo listo".
+   La usan todas las vistas de la aplicación.
+   ========================================================= */
+
+/* Fondo general: gris azulado claro */
+.root {
+    -fx-background-color: #eef3f8;
+    -fx-font-size: 13px;
+}
+
+/* Encabezado de la ventana principal */
+.encabezado {
+    -fx-background-color: #0f2a44;
+}
+
+.titulo {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #38bdf8;
+}
+
+.subtitulo-encabezado {
+    -fx-text-fill: #cbd5e1;
+}
+
+/* Título del formulario */
+.titulo-formulario {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f2a44;
+}
+
+/* Subtítulos de cada recuadro */
+.subtitulo {
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f2a44;
+}
+
+/* Recuadros de datos (comunes, dueño y propios de cada tipo) */
+.panel-tipo {
+    -fx-background-color: white;
+    -fx-background-radius: 6;
+    -fx-border-color: #b6cde3;
+    -fx-border-radius: 6;
+}
+
+/* Un panel deshabilitado se ve apagado (RF6) */
+.panel-tipo:disabled {
+    -fx-opacity: 0.45;
+}
+
+/* Botones principales: celeste */
+.button {
+    -fx-background-color: #0284c7;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 7 16 7 16;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #0369a1;
+}
+
+.button:pressed {
+    -fx-background-color: #075985;
+}
+
+/* Botón secundario (Cancelar): blanco con borde celeste */
+.button.boton-secundario {
+    -fx-background-color: white;
+    -fx-text-fill: #0369a1;
+    -fx-border-color: #0284c7;
+    -fx-border-radius: 6;
+}
+
+.button.boton-secundario:hover {
+    -fx-background-color: #e0f2fe;
+}
+
+/* Botón de acción destructiva (Eliminar): rojo */
+.button.boton-peligro {
+    -fx-background-color: #dc2626;
+}
+
+.button.boton-peligro:hover {
+    -fx-background-color: #b91c1c;
+}
+
+/* Campos y selectores */
+.text-field, .combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #b6cde3;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+}
+
+.text-field:focused, .combo-box:focused {
+    -fx-border-color: #0284c7;
+}
+
+.combo-box .arrow-button {
+    -fx-background-color: transparent;
+}
+
+/* Tabla */
+.table-view {
+    -fx-border-color: #b6cde3;
+}
+
+.table-view .column-header,
+.table-view .column-header-background .filler {
+    -fx-background-color: #0f2a44;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* Fila seleccionada en celeste */
+.table-row-cell:selected {
+    -fx-background-color: #0284c7;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: white;
+}
+
+/* Área de mensajes */
+.mensaje {
+    -fx-font-weight: bold;
+}
+
+.mensaje-ok {
+    -fx-text-fill: #15803d;
+    -fx-font-weight: bold;
+}
+
+.mensaje-error {
+    -fx-text-fill: #c62828;
+    -fx-font-weight: bold;
+}
