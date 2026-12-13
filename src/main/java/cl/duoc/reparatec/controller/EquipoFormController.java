@@ -84,6 +84,8 @@ public class EquipoFormController {
         if (equipo == null) {
             // Registro: el estado es siempre el primero de la lista
             lblTitulo.setText("Registrar equipo");
+            txtOrden.setText(repository.siguienteNumeroOrden());
+            txtOrden.setDisable(true);
             cbEstado.getItems().setAll(Equipo.ESTADOS.get(0));
             cbEstado.setValue(Equipo.ESTADOS.get(0));
             cbEstado.setDisable(true);
