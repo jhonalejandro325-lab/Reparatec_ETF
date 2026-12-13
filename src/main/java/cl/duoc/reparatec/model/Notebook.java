@@ -2,9 +2,6 @@ package cl.duoc.reparatec.model;
 
 import java.util.List;
 
-/**
- * MODEL — Notebook: $40.000; +$10.000 si es macOS; +$8.000 si se pide respaldo.
- */
 public class Notebook extends Equipo implements Respaldable {
 
     public static final String TIPO = "Notebook";
