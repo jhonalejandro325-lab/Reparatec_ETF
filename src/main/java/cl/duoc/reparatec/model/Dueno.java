@@ -1,9 +1,6 @@
 package cl.duoc.reparatec.model;
 
-/**
- * MODEL — Dueño de uno o varios equipos (entidad relacionada, relación uno a muchos).
- * El RUT es su identificador: no se repite y no cambia una vez registrado.
- */
+
 public class Dueno {
 
     // Formatos: RUT 12345678-9 (7 u 8 dígitos, guion y dígito verificador 0-9 o K); teléfono de 9 dígitos
@@ -20,7 +17,6 @@ public class Dueno {
         setTelefono(telefono);
     }
 
-    /** Revisa el formato del RUT y lo deja con la K en mayúscula. */
     private static String validarRut(String rut) {
         if (rut == null || rut.trim().isEmpty()) {
             throw new IllegalArgumentException("RUT: no puede estar vacío.");
@@ -61,7 +57,6 @@ public class Dueno {
         this.telefono = telefono.trim();
     }
 
-    /** Así se ve el dueño en el ComboBox del formulario. */
     @Override
     public String toString() {
         return nombreCompleto + " (" + rut + ")";

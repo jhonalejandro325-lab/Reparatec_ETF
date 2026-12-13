@@ -2,10 +2,7 @@ package cl.duoc.reparatec.model;
 
 import java.util.List;
 
-/**
- * MODEL — Clase abstracta base de todos los equipos que ingresan a reparación.
- * Guarda los datos comunes y valida sus reglas. No sabe nada de JavaFX ni de la base de datos.
- */
+
 public abstract class Equipo {
 
     // Estados en su orden: un equipo se registra en el primero y solo puede avanzar
@@ -40,21 +37,14 @@ public abstract class Equipo {
         setEstado(estado);
     }
 
-    // ---------- Métodos que cada tipo define a su manera (polimorfismo) ----------
 
-    /** "Celular", "Notebook" o "Consola". */
+
     public abstract String getTipo();
 
-    /** Costo de la reparación según las reglas del tipo, sin descuento. */
     public abstract int calcularCosto();
 
-    /** Texto corto con los datos propios del tipo (se muestra en la tabla). */
     public abstract String getDetalle();
 
-    /**
-     * SOBRECARGA de calcularCosto: mismo nombre, otro parámetro.
-     * Recibe cuántos equipos tiene el dueño y aplica el descuento de la variante R4.
-     */
     public int calcularCosto(int equiposDelDueno) {
         int costo = calcularCosto();                     // la versión del tipo (polimorfismo)
         if (tieneDescuento(equiposDelDueno)) {
@@ -63,24 +53,19 @@ public abstract class Equipo {
         return costo;
     }
 
-    /** true si la cantidad de equipos del dueño alcanza para el descuento R4. */
     public static boolean tieneDescuento(int equiposDelDueno) {
         return equiposDelDueno >= EQUIPOS_PARA_DESCUENTO;
     }
 
-    // ---------- Estado ----------
 
-    /** Estados a los que puede pasar este equipo: el actual y los siguientes (nunca uno anterior). */
     public List<String> getEstadosPermitidos() {
         return ESTADOS.subList(ESTADOS.indexOf(estado), ESTADOS.size());
     }
 
-    /** true si el nuevo estado es el mismo o uno posterior al actual. */
     public boolean puedeCambiarA(String nuevoEstado) {
         return ESTADOS.indexOf(nuevoEstado) >= ESTADOS.indexOf(estado);
     }
 
-    // ---------- Validaciones, getters y setters ----------
 
     private static String validarNumeroOrden(String numeroOrden) {
         if (numeroOrden == null || numeroOrden.trim().isEmpty()) {
@@ -146,8 +131,6 @@ public abstract class Equipo {
         }
         this.estado = estado;
     }
-
-    /** Valida un texto obligatorio de hasta 60 caracteres (marca y modelo). */
     private static String textoObligatorio(String texto, String campo) {
         if (texto == null || texto.trim().isEmpty()) {
             throw new IllegalArgumentException(campo + ": no puede estar vacío.");
