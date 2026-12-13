@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="600.0" prefWidth="1180.0"
+            xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.reparatec.controller.MainController">
+
+   <!-- ARRIBA: encabezado con el nombre del negocio -->
+   <top>
+      <VBox styleClass="encabezado">
+         <padding>
+            <Insets bottom="14.0" left="20.0" right="20.0" top="14.0" />
+         </padding>
+         <children>
+            <Label styleClass="titulo" text="ReparaTec" />
+            <Label styleClass="subtitulo-encabezado" text="Servicio técnico de celulares, notebooks y consolas" />
+         </children>
+      </VBox>
+   </top>
+
+   <!-- CENTRO: buscador + tabla de equipos -->
+   <center>
+      <VBox spacing="10.0">
+         <padding>
+            <Insets bottom="10.0" left="20.0" right="20.0" top="16.0" />
+         </padding>
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Label styleClass="subtitulo" text="Buscar:" />
+                  <TextField fx:id="txtBuscar" prefWidth="380.0" promptText="N° de orden, RUT o nombre del dueño" />
+               </children>
+            </HBox>
+            <TableView fx:id="tablaEquipos" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="colOrden" prefWidth="90.0" text="N° orden" />
+                  <TableColumn fx:id="colTipo" prefWidth="85.0" text="Tipo" />
+                  <TableColumn fx:id="colEquipo" prefWidth="200.0" text="Equipo" />
+                  <TableColumn fx:id="colDetalle" prefWidth="210.0" text="Detalle" />
+                  <TableColumn fx:id="colDueno" prefWidth="230.0" text="Dueño" />
+                  <TableColumn fx:id="colEstado" prefWidth="110.0" text="Estado" />
+                  <TableColumn fx:id="colCosto" prefWidth="140.0" text="Costo reparación" />
+               </columns>
+            </TableView>
+         </children>
+      </VBox>
+   </center>
+
+   <!-- ABAJO: botones de acción + área de mensajes -->
+   <bottom>
+      <VBox spacing="8.0">
+         <padding>
+            <Insets bottom="14.0" left="20.0" right="20.0" />
+         </padding>
+         <children>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <children>
+                  <Button mnemonicParsing="false" onAction="#onNuevo" prefWidth="140.0" text="Nuevo equipo" />
+                  <Button mnemonicParsing="false" onAction="#onEditar" prefWidth="110.0" text="Editar" />
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button mnemonicParsing="false" onAction="#onEliminar" prefWidth="110.0" styleClass="boton-peligro" text="Eliminar" />
+               </children>
+            </HBox>
+            <Label fx:id="lblMensaje" styleClass="mensaje" wrapText="true" />
+         </children>
+      </VBox>
+   </bottom>
+</BorderPane>
