@@ -25,11 +25,7 @@ import java.sql.SQLException;
 import java.text.NumberFormat;
 import java.util.Locale;
 
-/**
- * CONTROLLER de la vista principal: muestra la tabla de equipos, filtra en tiempo real,
- * abre el formulario (vista secundaria) y elimina con confirmación.
- * No contiene SQL ni calcula costos: eso lo hacen el repository y el modelo.
- */
+
 public class MainController {
 
     // Cada nombre = su fx:id en main-view.fxml
@@ -51,7 +47,7 @@ public class MainController {
     private final FilteredList<Equipo> filtrados = new FilteredList<>(datos, equipo -> true);
     private final NumberFormat pesos = NumberFormat.getCurrencyInstance(Locale.of("es", "CL"));
 
-    /** JavaFX llama a este método solo, después de cargar el FXML. */
+
     @FXML
     public void initialize() {
         // Columnas: cada una muestra un dato del equipo. El costo lo calcula el modelo (vía repository)
@@ -82,7 +78,7 @@ public class MainController {
         }
     }
 
-    // ======================== Acciones ========================
+
 
     @FXML
     private void onNuevo() {
@@ -126,13 +122,7 @@ public class MainController {
         }
     }
 
-    // ======================== Navegación ========================
 
-    /**
-     * Abre el formulario en una ventana secundaria.
-     * Envía datos al formulario (repository y equipo a editar) y, al cerrarse, recibe el resultado.
-     * @param equipo el equipo a editar, o null para registrar uno nuevo
-     */
     private void abrirFormulario(Equipo equipo) {
         try {
             FXMLLoader loader = new FXMLLoader(App.class.getResource("view/equipo-form-view.fxml"));
@@ -164,9 +154,7 @@ public class MainController {
         }
     }
 
-    // ======================== Apoyo ========================
 
-    /** Muestra solo los equipos cuyo número de orden, RUT o nombre del dueño contiene el texto. */
     private void aplicarFiltro(String texto) {
         String buscado = (texto == null) ? "" : texto.trim().toLowerCase();
         filtrados.setPredicate(equipo -> buscado.isEmpty()
@@ -175,7 +163,6 @@ public class MainController {
                 || equipo.getDueno().getNombreCompleto().toLowerCase().contains(buscado));
     }
 
-    /** Costo final con formato de pesos; indica cuando tiene el descuento R4. */
     private String textoCosto(Equipo equipo) {
         String texto = pesos.format(repository.calcularCostoFinal(equipo));
         if (repository.tieneDescuento(equipo)) {
@@ -184,7 +171,6 @@ public class MainController {
         return texto;
     }
 
-    /** Cada mensaje reemplaza al anterior; la clase CSS da el color (verde = éxito, rojo = error). */
     private void mostrarMensaje(String texto, boolean esError) {
         lblMensaje.setText(texto);
         lblMensaje.getStyleClass().removeAll("mensaje-ok", "mensaje-error");

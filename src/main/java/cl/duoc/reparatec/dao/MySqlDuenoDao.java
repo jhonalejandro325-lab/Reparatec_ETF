@@ -9,9 +9,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * DAO — CÓMO se guardan los dueños: en la tabla `dueno` de MySQL, con JDBC.
- */
+
 public class MySqlDuenoDao implements DuenoDao {
 
     // Las sentencias SQL, en un solo lugar. Los "?" se reemplazan con setXxx(...):

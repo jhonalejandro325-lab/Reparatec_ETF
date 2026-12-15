@@ -11,9 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-/**
- * DAO — CÓMO se guardan los celulares: en la tabla `celular` de MySQL, con JDBC.
- */
+
 public class MySqlCelularDao implements EquipoDao<Celular> {
 
     private static final String SQL_LISTAR =

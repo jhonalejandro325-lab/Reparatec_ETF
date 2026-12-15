@@ -1,7 +1,5 @@
 package cl.duoc.reparatec.model;
-
 import java.util.List;
-
 public class Notebook extends Equipo implements Respaldable {
 
     public static final String TIPO = "Notebook";

@@ -3,7 +3,7 @@ package cl.duoc.reparatec.model;
 
 public class Dueno {
 
-    // Formatos: RUT 12345678-9 (7 u 8 dígitos, guion y dígito verificador 0-9 o K); teléfono de 9 dígitos
+
     private static final String FORMATO_RUT = "\\d{7,8}-[0-9K]";
     private static final String FORMATO_TELEFONO = "\\d{9}";
 

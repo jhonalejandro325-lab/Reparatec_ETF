@@ -16,10 +16,7 @@ import javafx.stage.Stage;
 
 import java.sql.SQLException;
 
-/**
- * CONTROLLER del formulario (vista secundaria): registra un equipo nuevo o edita uno existente.
- * Lee los campos, pide al modelo que cree el equipo (que valida sus datos) y al repository que lo guarde.
- */
+
 public class EquipoFormController {
 
     // Datos comunes
@@ -59,7 +56,7 @@ public class EquipoFormController {
     private Equipo equipoGuardado;
     private boolean guardado = false;
 
-    /** JavaFX lo llama al cargar el FXML: llena las listas cerradas desde el modelo. */
+
     @FXML
     public void initialize() {
         cbTipo.getItems().addAll(Celular.TIPO, Notebook.TIPO, Consola.TIPO);
@@ -71,11 +68,7 @@ public class EquipoFormController {
         onCambiarDueno();
     }
 
-    /**
-     * Recibe los datos desde la vista principal.
-     * @param repository el repository de la aplicación (el mismo de la vista principal)
-     * @param equipo el equipo a editar, o null para registrar uno nuevo
-     */
+
     public void iniciar(ReparaTecRepository repository, Equipo equipo) {
         this.repository = repository;
         this.original = equipo;
@@ -105,7 +98,7 @@ public class EquipoFormController {
 
     // ======================== Eventos ========================
 
-    /** RF6: solo queda habilitado el panel del tipo elegido. */
+
     @FXML
     private void onCambiarTipo() {
         String tipo = cbTipo.getValue();
@@ -114,7 +107,6 @@ public class EquipoFormController {
         panelConsola.setDisable(!Consola.TIPO.equals(tipo));
     }
 
-    /** Dueño nuevo: se habilitan sus campos y se deshabilita la lista de dueños registrados. */
     @FXML
     private void onCambiarDueno() {
         boolean nuevo = chkDuenoNuevo.isSelected();
@@ -148,7 +140,7 @@ public class EquipoFormController {
 
     // ======================== Apoyo ========================
 
-    /** Convierte el formulario en un equipo. Solo se leen los datos del tipo elegido. */
+
     private Equipo crearEquipo() {
         String tipo = cbTipo.getValue();
         if (tipo == null) {
@@ -177,7 +169,7 @@ public class EquipoFormController {
         return new Consola(orden, marca, modelo, anio, dueno, estado, cbPlataforma.getValue(), controles);
     }
 
-    /** Dueño nuevo (se crea y valida con los campos) o el elegido en la lista. */
+
     private Dueno obtenerDueno() {
         if (chkDuenoNuevo.isSelected()) {
             return new Dueno(txtRut.getText(), txtNombre.getText(), txtTelefono.getText());
@@ -185,7 +177,7 @@ public class EquipoFormController {
         return cbDueno.getValue();                  // si es null, el modelo avisa que falta el dueño
     }
 
-    /** Copia los datos del equipo al formulario. Número de orden y tipo quedan bloqueados. */
+
     private void cargarEquipo(Equipo equipo) {
         txtOrden.setText(equipo.getNumeroOrden());
         txtOrden.setDisable(true);                  // el identificador no se puede modificar
@@ -221,7 +213,7 @@ public class EquipoFormController {
         onCambiarTipo();
     }
 
-    /** Texto -> entero. Si no es un número, lanza el mensaje recibido. */
+
     private int entero(TextField campo, String mensajeError) {
         try {
             return Integer.parseInt(campo.getText().trim());
@@ -230,7 +222,7 @@ public class EquipoFormController {
         }
     }
 
-    /** Valor elegido en un ComboBox de números. Si no se eligió nada, lanza el mensaje recibido. */
+
     private int seleccion(ComboBox<Integer> combo, String mensajeError) {
         Integer valor = combo.getValue();
         if (valor == null) {

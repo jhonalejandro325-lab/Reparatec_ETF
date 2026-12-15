@@ -11,9 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-/**
- * DAO — CÓMO se guardan los notebooks: en la tabla `notebook` de MySQL, con JDBC.
- */
+
 public class MySqlNotebookDao implements EquipoDao<Notebook> {
 
     private static final String SQL_LISTAR =

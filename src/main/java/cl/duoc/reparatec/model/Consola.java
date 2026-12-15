@@ -2,10 +2,7 @@ package cl.duoc.reparatec.model;
 
 import java.util.List;
 
-/**
- * MODEL — Consola: $30.000 + $5.000 por cada control entregado.
- * No implementa Respaldable: una consola no guarda datos personales del cliente.
- */
+
 public class Consola extends Equipo {
 
     public static final String TIPO = "Consola";

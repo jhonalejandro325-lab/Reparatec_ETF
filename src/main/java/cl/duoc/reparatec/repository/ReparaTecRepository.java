@@ -109,7 +109,6 @@ public class ReparaTecRepository {
         return duenosPorRut.containsKey(rut.trim().toUpperCase());
     }
 
-    /** Cuántos equipos tiene registrados un dueño (para el descuento R4). */
     public int contarEquiposDe(Dueno dueno) {
         int cantidad = 0;
         for (Equipo equipo : equipos) {
@@ -120,10 +119,7 @@ public class ReparaTecRepository {
         return cantidad;
     }
 
-    /**
-     * Costo que se cobra: el del tipo (polimorfismo) con el descuento R4 si corresponde.
-     * Se calcula cada vez, así el descuento cambia apenas cambia la cantidad de equipos del dueño.
-     */
+
     public int calcularCostoFinal(Equipo equipo) {
         return equipo.calcularCosto(contarEquiposDe(equipo.getDueno()));
     }
@@ -132,12 +128,7 @@ public class ReparaTecRepository {
         return Equipo.tieneDescuento(contarEquiposDe(equipo.getDueno()));
     }
 
-    // ======================== Escritura ========================
 
-    /**
-     * Registra un equipo. Si su dueño es nuevo, primero se registra el dueño.
-     * Las reglas se revisan ANTES de escribir en la base, para no dejar datos a medias.
-     */
     public void registrar(Equipo equipo, boolean duenoNuevo) throws SQLException {
         if (existeNumeroOrden(equipo.getNumeroOrden())) {
             throw new IllegalArgumentException("Número de orden: " + equipo.getNumeroOrden()
@@ -157,10 +148,6 @@ public class ReparaTecRepository {
         equipos.add(equipo);                       // 1º la base, 2º la memoria
     }
 
-    /**
-     * Reemplaza el equipo original por la versión editada.
-     * El número de orden y el tipo no cambian, y el estado no puede retroceder.
-     */
     public void actualizar(Equipo original, Equipo editado, boolean duenoNuevo) throws SQLException {
         if (original.getClass() != editado.getClass()) {
             throw new IllegalArgumentException("Tipo: no se puede cambiar el tipo de un equipo registrado.");
@@ -189,7 +176,7 @@ public class ReparaTecRepository {
         }
     }
 
-    /** DELETE en la tabla del tipo y luego se quita de la lista. El dueño se conserva. */
+
     public void eliminar(Equipo equipo) throws SQLException {
         if (equipo instanceof Celular c) {
             celularDao.eliminar(c);
@@ -201,9 +188,7 @@ public class ReparaTecRepository {
         equipos.remove(equipo);
     }
 
-    // ======================== Apoyo ========================
 
-    /** Un dueño nuevo no puede repetir RUT; uno existente debe estar registrado. */
     private void validarDueno(Dueno dueno, boolean duenoNuevo) {
         if (duenoNuevo && existeDueno(dueno.getRut())) {
             throw new IllegalArgumentException("RUT: ya existe un dueño con el RUT " + dueno.getRut()
