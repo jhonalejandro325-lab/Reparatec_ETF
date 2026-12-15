@@ -5,20 +5,20 @@ import java.util.List;
 
 public abstract class Equipo {
 
-    // Estados en su orden: un equipo se registra en el primero y solo puede avanzar
+
     public static final List<String> ESTADOS =
             List.of("Recibido", "En diagnóstico", "En reparación", "Listo", "Entregado");
     public static final int ANIO_MINIMO = 2000;
     public static final int ANIO_MAXIMO = 2026;
 
-    // Número de orden: "OT-" y cinco dígitos (OT-00001)
+
     private static final String FORMATO_ORDEN = "OT-\\d{5}";
 
-    // Variante R4: con 3 o más equipos del mismo dueño, cada uno tiene 10% de descuento
+
     private static final int EQUIPOS_PARA_DESCUENTO = 3;
     private static final int PORCENTAJE_DESCUENTO = 10;
 
-    // final: el número de orden se asigna al crear el equipo y ya no puede modificarse
+
     private final String numeroOrden;
     private String marca;
     private String modelo;

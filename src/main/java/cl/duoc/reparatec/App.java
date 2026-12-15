@@ -7,9 +7,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-/**
- * Clase de arranque: carga la vista principal, le aplica la hoja de estilos y abre la ventana.
- */
+
 public class App extends Application {
 
     @Override

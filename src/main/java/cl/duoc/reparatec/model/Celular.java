@@ -2,9 +2,7 @@ package cl.duoc.reparatec.model;
 
 import java.util.List;
 
-/**
- * MODEL — Celular: $25.000; +$30.000 si la pantalla está trizada; +$8.000 si se pide respaldo.
- */
+
 public class Celular extends Equipo implements Respaldable {
 
     public static final String TIPO = "Celular";

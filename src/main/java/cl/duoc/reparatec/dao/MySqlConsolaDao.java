@@ -11,9 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-/**
- * DAO — CÓMO se guardan las consolas: en la tabla `consola` de MySQL, con JDBC.
- */
+
 public class MySqlConsolaDao implements EquipoDao<Consola> {
 
     private static final String SQL_LISTAR =
